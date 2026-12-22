@@ -13,88 +13,103 @@
     }
 
     body {
-      min-height: 100vh;
-      background: #f3f5f7;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
+      background: #f5f7fb;
+      color: #1b2845;
     }
 
-    .card {
-      width: 100%;
-      max-width: 780px;
-      background: #ffffff;
-      border-radius: 14px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
-      padding: 48px 36px;
+    /* Hero Section */
+    .hero {
+      background: #1d3f8f;
+      color: #ffffff;
       text-align: center;
+      padding: 52px 20px 56px;
     }
 
-    h1 {
-      color: #16499a;
-      font-size: 36px;
+    .hero h1 {
+      font-size: 38px;
+      line-height: 1.25;
       font-weight: 700;
-      margin-bottom: 10px;
+      margin-bottom: 18px;
     }
 
-    .subtitle {
-      color: #555;
-      font-size: 18px;
-      margin-bottom: 28px;
+    .hero p {
+      max-width: 560px;
+      margin: 0 auto 28px;
+      font-size: 17px;
+      line-height: 1.6;
+      color: #e6ecff;
     }
 
-    .btn-group {
+    .pills {
       display: flex;
       flex-wrap: wrap;
-      gap: 16px;
       justify-content: center;
-      margin-bottom: 28px;
+      gap: 12px;
+      max-width: 540px;
+      margin: 0 auto 30px;
     }
 
-    .btn {
+    .pill {
+      border: 1.5px solid rgba(255, 255, 255, 0.55);
+      border-radius: 999px;
+      padding: 10px 20px;
+      font-size: 15px;
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .btn-wa {
       display: inline-block;
-      padding: 13px 26px;
-      border-radius: 8px;
-      color: #fff;
-      font-size: 16px;
-      font-weight: 600;
+      background: #1fa855;
+      color: #ffffff;
       text-decoration: none;
-      cursor: pointer;
-      border: none;
-    }
-
-    .btn-red {
-      background: #d94336;
-    }
-
-    .btn-green {
-      background: #239b56;
-    }
-
-    .info-box {
-      background: #f4f5f6;
-      border-radius: 10px;
-      padding: 22px 26px;
-      text-align: left;
-      color: #222;
-      line-height: 1.8;
+      font-weight: 700;
       font-size: 16px;
+      padding: 15px 30px;
+      border-radius: 8px;
     }
 
-    .info-box a {
-      color: #16499a;
-      text-decoration: underline;
+    .btn-yt {
+      display: inline-block;
+      background: #d94336;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 16px;
+      padding: 15px 26px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+    }
+
+    /* Main Content */
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 40px 20px 60px;
+    }
+
+    .video-section {
+      display: none;
+      margin-bottom: 36px;
+      background: #ffffff;
+      padding: 16px;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
     }
 
     .video-wrapper {
-      display: none;
-      margin-top: 24px;
       position: relative;
       padding-bottom: 56.25%;
       height: 0;
       overflow: hidden;
-      border-radius: 10px;
+      border-radius: 8px;
     }
 
     .video-wrapper iframe {
@@ -105,52 +120,125 @@
       height: 100%;
       border: 0;
     }
+
+    .section-title {
+      text-align: center;
+      font-size: 28px;
+      font-weight: 700;
+      color: #16264c;
+      margin-bottom: 24px;
+    }
+
+    .course-card {
+      background: #ffffff;
+      border: 1px solid #e3e8f0;
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 14px rgba(16, 36, 78, 0.04);
+    }
+
+    .course-card h3 {
+      color: #1d3f8f;
+      font-size: 22px;
+      margin-bottom: 8px;
+    }
+
+    .course-card p {
+      color: #4a5568;
+      line-height: 1.6;
+      font-size: 15px;
+    }
+
+    .contact-box {
+      margin-top: 28px;
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 22px;
+      border: 1px solid #e3e8f0;
+      line-height: 1.9;
+      font-size: 15px;
+    }
+
+    .contact-box a {
+      color: #1d3f8f;
+      text-decoration: none;
+      font-weight: 600;
+    }
   </style>
 </head>
 <body>
-  <div class="card">
-    <h1>JBoss Telugu Training</h1>
-    <p class="subtitle">Apache Tomcat &amp; Middleware Classes by Manju</p>
+  <header class="hero">
+    <h1>JBoss Telugu<br />Training</h1>
+    <p>Real-Time Middleware Classes by Manju — JBoss, Apache HTTPD, Tomcat, WebSphere &amp; IIS</p>
 
-    <div class="btn-group">
-      <!-- YouTube లింక్‌ను డైరెక్ట్‌గా ఓపెన్ చేయాలంటే href లో మీ URL పెట్టండి, లేదా కింద వీడియో ఓపెన్ అవ్వాలంటే button వాడండి -->
-      <button class="btn btn-red" onclick="toggleVideo()">Watch JBoss Video</button>
-      <a class="btn btn-green" href="https://wa.me/918431452095" target="_blank" rel="noopener">
-        WhatsApp Demo
-      </a>
+    <div class="pills">
+      <span class="pill">JBoss (EAP 7.3 / IAS)</span>
+      <span class="pill">Apache (HTTPD)</span>
+      <span class="pill">Apache Tomcat</span>
+      <span class="pill">IBM WebSphere</span>
+      <span class="pill">Microsoft IIS</span>
     </div>
 
-    <div class="info-box">
-      <div><strong>Courses:</strong> Apache Tomcat, JBoss EAP/IAS, Apache HTTPD, WebSphere, IIS</div>
+    <div class="hero-actions">
+      <a class="btn-wa" href="https://wa.me/918431452095" target="_blank" rel="noopener">
+        WhatsApp for Free Demo
+      </a>
+      <button class="btn-yt" onclick="toggleVideo()">Watch JBoss Video</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="video-section" id="videoSection">
+      <div class="video-wrapper">
+        <iframe
+          id="ytPlayer"
+          src=""
+          data-src="https://www.youtube.com/embed/YOUR_VIDEO_ID"
+          title="JBoss Telugu Training Video"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen>
+        </iframe>
+      </div>
+    </section>
+
+    <h2 class="section-title">Middleware Courses Covered</h2>
+
+    <div class="course-card">
+      <h3>JBoss</h3>
+      <p>Installation, domain/standalone configuration, clustering, deployment, and troubleshooting.</p>
+    </div>
+
+    <div class="course-card">
+      <h3>Apache HTTPD</h3>
+      <p>Reverse proxy, SSL/TLS setup, load balancing, and integration with JBoss/Tomcat.</p>
+    </div>
+
+    <div class="course-card">
+      <h3>Apache Tomcat</h3>
+      <p>Server tuning, connectors, thread pools, log analysis, and production deployments.</p>
+    </div>
+
+    <div class="contact-box">
       <div><strong>Phone / WhatsApp:</strong> <a href="tel:+918431452095">+91 8431452095</a></div>
       <div><strong>Email:</strong> <a href="mailto:snmi14520@gmail.com">snmi14520@gmail.com</a></div>
     </div>
-
-    <div class="video-wrapper" id="videoBox">
-      <iframe
-        id="ytFrame"
-        src=""
-        data-src="https://www.youtube.com/embed/YOUR_VIDEO_ID"
-        title="JBoss Telugu Training Video"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-        allowfullscreen>
-      </iframe>
-    </div>
-  </div>
+  </main>
 
   <script>
     function toggleVideo() {
-      const box = document.getElementById("videoBox");
-      const frame = document.getElementById("ytFrame");
-      const isOpen = box.style.display === "block";
+      const section = document.getElementById("videoSection");
+      const player = document.getElementById("ytPlayer");
+      const isHidden = section.style.display === "" || section.style.display === "none";
 
-      if (!isOpen) {
-        if (!frame.src) {
-          frame.src = frame.getAttribute("data-src");
+      if (isHidden) {
+        if (!player.src) {
+          player.src = player.getAttribute("data-src");
         }
-        box.style.display = "block";
+        section.style.display = "block";
+        section.scrollIntoView({ behavior: "smooth" });
       } else {
-        box.style.display = "none";
+        section.style.display = "none";
       }
     }
   </script>
