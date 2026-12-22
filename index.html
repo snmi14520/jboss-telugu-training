@@ -1,77 +1,158 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="te">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>JBoss Telugu Training | Apache Tomcat &amp; Middleware</title>
-  <meta name="description" content="JBoss Telugu Training by Manju: Apache Tomcat, JBoss, Apache HTTPD, WebSphere and IIS classes in Telugu." />
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Course",
-    "name": "JBoss Telugu Training & Apache Tomcat",
-    "description": "Middleware training in Telugu covering JBoss, Apache Tomcat, Apache HTTPD, WebSphere, and IIS."
-  }
-  </script>
-
+  <title>JBoss Telugu Training</title>
   <style>
-    body {
-      font-family: Arial, sans-serif;
+    * {
+      box-sizing: border-box;
       margin: 0;
-      background: #f1f5f9;
-      color: #0f172a;
-      text-align: center;
-      padding: 30px 16px;
+      padding: 0;
+      font-family: Arial, Helvetica, sans-serif;
     }
-    .box {
-      max-width: 680px;
-      margin: 0 auto;
+
+    body {
+      min-height: 100vh;
+      background: #f3f5f7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 780px;
       background: #ffffff;
-      padding: 30px 24px;
-      border-radius: 12px;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+      border-radius: 14px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+      padding: 48px 36px;
+      text-align: center;
     }
-    h1 { margin: 0 0 8px; color: #1e3a8a; }
+
+    h1 {
+      color: #16499a;
+      font-size: 36px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      color: #555;
+      font-size: 18px;
+      margin-bottom: 28px;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      justify-content: center;
+      margin-bottom: 28px;
+    }
+
     .btn {
       display: inline-block;
-      margin: 10px 8px;
-      padding: 12px 20px;
+      padding: 13px 26px;
       border-radius: 8px;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 600;
       text-decoration: none;
-      font-weight: bold;
-      color: #ffffff;
+      cursor: pointer;
+      border: none;
     }
-    .btn-yt { background: #dc2626; }
-    .btn-wa { background: #16a34a; }
-    .info {
-      margin-top: 22px;
+
+    .btn-red {
+      background: #d94336;
+    }
+
+    .btn-green {
+      background: #239b56;
+    }
+
+    .info-box {
+      background: #f4f5f6;
+      border-radius: 10px;
+      padding: 22px 26px;
       text-align: left;
-      background: #f8fafc;
-      padding: 16px;
-      border-radius: 8px;
-      border: 1px solid #e2e8f0;
+      color: #222;
       line-height: 1.8;
+      font-size: 16px;
+    }
+
+    .info-box a {
+      color: #16499a;
+      text-decoration: underline;
+    }
+
+    .video-wrapper {
+      display: none;
+      margin-top: 24px;
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      border-radius: 10px;
+    }
+
+    .video-wrapper iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
     }
   </style>
 </head>
 <body>
-  <div class="box">
+  <div class="card">
     <h1>JBoss Telugu Training</h1>
-    <p>Apache Tomcat &amp; Middleware Classes by Manju</p>
+    <p class="subtitle">Apache Tomcat &amp; Middleware Classes by Manju</p>
 
-    <a class="btn btn-yt" href="https://youtu.be/zIcdFZ7c6lk?si=Ac3-wDuPF1x1Vmel" target="_blank" rel="noopener">
-      Watch JBoss Video
-    </a>
-    <a class="btn btn-wa" href="https://wa.me/918431452095?text=Hi%20Manju%2C%20I%20need%20JBoss%20and%20Apache%20Tomcat%20training%20details." target="_blank" rel="noopener">
-      WhatsApp Demo
-    </a>
+    <div class="btn-group">
+      <!-- YouTube లింక్‌ను డైరెక్ట్‌గా ఓపెన్ చేయాలంటే href లో మీ URL పెట్టండి, లేదా కింద వీడియో ఓపెన్ అవ్వాలంటే button వాడండి -->
+      <button class="btn btn-red" onclick="toggleVideo()">Watch JBoss Video</button>
+      <a class="btn btn-green" href="https://wa.me/918431452095" target="_blank" rel="noopener">
+        WhatsApp Demo
+      </a>
+    </div>
 
-    <div class="info">
+    <div class="info-box">
       <div><strong>Courses:</strong> Apache Tomcat, JBoss EAP/IAS, Apache HTTPD, WebSphere, IIS</div>
       <div><strong>Phone / WhatsApp:</strong> <a href="tel:+918431452095">+91 8431452095</a></div>
       <div><strong>Email:</strong> <a href="mailto:snmi14520@gmail.com">snmi14520@gmail.com</a></div>
     </div>
+
+    <div class="video-wrapper" id="videoBox">
+      <iframe
+        id="ytFrame"
+        src=""
+        data-src="https://www.youtube.com/embed/YOUR_VIDEO_ID"
+        title="JBoss Telugu Training Video"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen>
+      </iframe>
+    </div>
   </div>
+
+  <script>
+    function toggleVideo() {
+      const box = document.getElementById("videoBox");
+      const frame = document.getElementById("ytFrame");
+      const isOpen = box.style.display === "block";
+
+      if (!isOpen) {
+        if (!frame.src) {
+          frame.src = frame.getAttribute("data-src");
+        }
+        box.style.display = "block";
+      } else {
+        box.style.display = "none";
+      }
+    }
+  </script>
 </body>
 </html>
