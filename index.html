@@ -217,7 +217,9 @@
       </div>
       <div class="video-fallback">
         వీడియో ప్లే అవ్వకపోతే
-        <a id="ytDirectLink" href="#" target="_blank" rel="noopener">ఇక్కడ క్లిక్ చేసి YouTube లో చూడండి</a>.
+        <a id="ytDirectLink" href="https://youtu.be/zIcdFZ7c6lk?si=MtCzovvH5yOx6RVj" target="_blank" rel="noopener">
+          ఇక్కడ క్లిక్ చేసి YouTube లో చూడండి
+        </a>.
       </div>
     </section>
 
@@ -245,13 +247,13 @@
   </main>
 
   <script>
-    // ఇక్కడ మీ YouTube వీడియో ID (లేదా watch?v= తర్వాత ఉండే కోడ్) పెట్టండి
-    const YOUTUBE_VIDEO_ID = "YOUR_VIDEO_ID";
+    const YOUTUBE_VIDEO_ID = "zIcdFZ7c6lk";
+    const YOUTUBE_WATCH_URL = "https://youtu.be/zIcdFZ7c6lk?si=MtCzovvH5yOx6RVj";
 
     document.addEventListener("DOMContentLoaded", function () {
       const directLink = document.getElementById("ytDirectLink");
       if (directLink) {
-        directLink.href = `https://www.youtube.com/watch?v=${encodeURIComponent(YOUTUBE_VIDEO_ID)}`;
+        directLink.href = YOUTUBE_WATCH_URL;
       }
     });
 
@@ -261,8 +263,7 @@
       const isHidden = section.style.display === "" || section.style.display === "none";
 
       if (isHidden) {
-        const cleanId = YOUTUBE_VIDEO_ID.trim();
-        player.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(cleanId)}?autoplay=1&rel=0`;
+        player.src = `https://www.youtube.com/embed/${YOUTUBE_VIDEO_ID}?autoplay=1&rel=0`;
         section.style.display = "block";
         section.scrollIntoView({ behavior: "smooth", block: "start" });
       } else {
