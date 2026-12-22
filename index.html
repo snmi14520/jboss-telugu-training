@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>JBoss Telugu Training</title>
+  <title>JBoss Telugu Training | Real-Time Middleware Classes by Manju</title>
   <style>
     * {
       box-sizing: border-box;
@@ -19,25 +19,25 @@
 
     /* Hero Section */
     .hero {
-      background: #1d3f8f;
+      background: #1d4596;
       color: #ffffff;
       text-align: center;
-      padding: 52px 20px 56px;
+      padding: 56px 20px 60px;
     }
 
     .hero h1 {
-      font-size: 38px;
-      line-height: 1.25;
+      font-size: 40px;
+      line-height: 1.22;
       font-weight: 700;
       margin-bottom: 18px;
     }
 
     .hero p {
-      max-width: 560px;
+      max-width: 600px;
       margin: 0 auto 28px;
-      font-size: 17px;
-      line-height: 1.6;
-      color: #e6ecff;
+      font-size: 18px;
+      line-height: 1.55;
+      color: #e8efff;
     }
 
     .pills {
@@ -45,29 +45,29 @@
       flex-wrap: wrap;
       justify-content: center;
       gap: 12px;
-      max-width: 540px;
-      margin: 0 auto 30px;
+      max-width: 640px;
+      margin: 0 auto 32px;
     }
 
     .pill {
       border: 1.5px solid rgba(255, 255, 255, 0.55);
       border-radius: 999px;
-      padding: 10px 20px;
+      padding: 10px 22px;
       font-size: 15px;
       color: #ffffff;
-      background: rgba(255, 255, 255, 0.06);
+      background: rgba(255, 255, 255, 0.08);
     }
 
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 14px;
+      gap: 16px;
     }
 
     .btn-wa {
       display: inline-block;
-      background: #1fa855;
+      background: #22a85a;
       color: #ffffff;
       text-decoration: none;
       font-weight: 700;
@@ -78,11 +78,11 @@
 
     .btn-yt {
       display: inline-block;
-      background: #d94336;
+      background: #e0533c;
       color: #ffffff;
       font-weight: 700;
       font-size: 16px;
-      padding: 15px 26px;
+      padding: 15px 30px;
       border-radius: 8px;
       border: none;
       cursor: pointer;
@@ -90,18 +90,19 @@
 
     /* Main Content */
     .container {
-      max-width: 720px;
+      max-width: 760px;
       margin: 0 auto;
-      padding: 40px 20px 60px;
+      padding: 40px 20px 64px;
     }
 
     .video-section {
       display: none;
       margin-bottom: 36px;
       background: #ffffff;
-      padding: 16px;
+      padding: 18px;
       border-radius: 12px;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+      border: 1px solid #e3e8f0;
+      box-shadow: 0 8px 24px rgba(16, 36, 78, 0.08);
     }
 
     .video-wrapper {
@@ -109,7 +110,8 @@
       padding-bottom: 56.25%;
       height: 0;
       overflow: hidden;
-      border-radius: 8px;
+      border-radius: 10px;
+      background: #000000;
     }
 
     .video-wrapper iframe {
@@ -121,9 +123,22 @@
       border: 0;
     }
 
+    .video-fallback {
+      margin-top: 12px;
+      text-align: center;
+      font-size: 14px;
+      color: #4a5568;
+    }
+
+    .video-fallback a {
+      color: #1d4596;
+      font-weight: 700;
+      text-decoration: underline;
+    }
+
     .section-title {
       text-align: center;
-      font-size: 28px;
+      font-size: 30px;
       font-weight: 700;
       color: #16264c;
       margin-bottom: 24px;
@@ -139,7 +154,7 @@
     }
 
     .course-card h3 {
-      color: #1d3f8f;
+      color: #1d4596;
       font-size: 22px;
       margin-bottom: 8px;
     }
@@ -154,14 +169,14 @@
       margin-top: 28px;
       background: #ffffff;
       border-radius: 12px;
-      padding: 22px;
+      padding: 22px 24px;
       border: 1px solid #e3e8f0;
       line-height: 1.9;
       font-size: 15px;
     }
 
     .contact-box a {
-      color: #1d3f8f;
+      color: #1d4596;
       text-decoration: none;
       font-weight: 600;
     }
@@ -184,7 +199,7 @@
       <a class="btn-wa" href="https://wa.me/918431452095" target="_blank" rel="noopener">
         WhatsApp for Free Demo
       </a>
-      <button class="btn-yt" onclick="toggleVideo()">Watch JBoss Video</button>
+      <button class="btn-yt" type="button" onclick="toggleVideo()">Watch JBoss Video</button>
     </div>
   </header>
 
@@ -194,11 +209,15 @@
         <iframe
           id="ytPlayer"
           src=""
-          data-src="https://www.youtube.com/embed/YOUR_VIDEO_ID"
           title="JBoss Telugu Training Video"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
           allowfullscreen>
         </iframe>
+      </div>
+      <div class="video-fallback">
+        వీడియో ప్లే అవ్వకపోతే
+        <a id="ytDirectLink" href="#" target="_blank" rel="noopener">ఇక్కడ క్లిక్ చేసి YouTube లో చూడండి</a>.
       </div>
     </section>
 
@@ -226,18 +245,28 @@
   </main>
 
   <script>
+    // ఇక్కడ మీ YouTube వీడియో ID (లేదా watch?v= తర్వాత ఉండే కోడ్) పెట్టండి
+    const YOUTUBE_VIDEO_ID = "YOUR_VIDEO_ID";
+
+    document.addEventListener("DOMContentLoaded", function () {
+      const directLink = document.getElementById("ytDirectLink");
+      if (directLink) {
+        directLink.href = `https://www.youtube.com/watch?v=${encodeURIComponent(YOUTUBE_VIDEO_ID)}`;
+      }
+    });
+
     function toggleVideo() {
       const section = document.getElementById("videoSection");
       const player = document.getElementById("ytPlayer");
       const isHidden = section.style.display === "" || section.style.display === "none";
 
       if (isHidden) {
-        if (!player.src) {
-          player.src = player.getAttribute("data-src");
-        }
+        const cleanId = YOUTUBE_VIDEO_ID.trim();
+        player.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(cleanId)}?autoplay=1&rel=0`;
         section.style.display = "block";
-        section.scrollIntoView({ behavior: "smooth" });
+        section.scrollIntoView({ behavior: "smooth", block: "start" });
       } else {
+        player.src = "";
         section.style.display = "none";
       }
     }
